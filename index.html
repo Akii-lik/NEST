@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f3ee"><meta name="description" content="NEST — Personal Interest & Life Hub">
+<title>NEST — Your personal space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/variables.css"><link rel="stylesheet" href="./css/global.css"><link rel="stylesheet" href="./css/layout.css"><link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="#home"><span class="brand-mark">n.</span><span class="brand-copy"><strong>NEST</strong><small>PERSONAL SPACE</small></span></a>
+<div class="side-label">WORKSPACE</div>
+<nav class="main-nav" aria-label="Main navigation">
+<button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span>Home<span class="nav-dot"></span></button>
+<button class="nav-item" data-page="game"><span class="nav-icon">✳</span>Game room</button>
+<button class="nav-item" data-page="cosplay"><span class="nav-icon">✿</span>Cos room</button>
+<button class="nav-item" data-page="ai"><span class="nav-icon">◇</span>AI room</button>
+<button class="nav-item" data-page="collection"><span class="nav-icon">▧</span>Collection</button>
+<button class="nav-item" data-page="life"><span class="nav-icon">☼</span>Life room</button>
+</nav>
+<div class="sidebar-bottom"><div class="side-label">PREFERENCES</div>
+<button class="nav-item" data-page="system"><span class="nav-icon">⚙</span>System</button>
+<div class="sidebar-note"><span>✦</span><p>A little space<br>that belongs to you.</p></div>
+<div class="profile-mini"><div class="avatar">N</div><div><strong>My NEST</strong><small>Personal account</small></div><i></i></div>
+</div></aside>
+<main class="main-area">
+<header class="topbar"><button class="mobile-menu icon-button" id="menuToggle" aria-label="Open menu">☰</button>
+<div class="breadcrumb"><span>Workspace</span><i>/</i><strong id="breadcrumbCurrent">Home</strong></div>
+<div class="top-actions"><label class="search-box"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search your space..." autocomplete="off"><kbd>⌘ K</kbd></label>
+<button class="icon-button" id="themeToggle" aria-label="Toggle appearance">☾</button><div class="top-avatar">N</div></div></header>
+<section class="page-content" id="pageContent">
+<div class="welcome-row"><div><div class="eyebrow"><span></span> YOUR LITTLE UNIVERSE</div><h1>Welcome back<span class="title-period">.</span></h1><p class="subheading">Make room for the things you love.</p></div>
+<div class="date-card"><b>✧</b><div><strong id="todayDate">Today</strong><small id="todayWeekday">A fresh beginning</small></div></div></div>
+<div class="hero-panel"><div class="hero-text"><span class="hero-kicker">A SPACE OF YOUR OWN</span><h2>Collect moments.<br><em>Keep your little worlds close.</em></h2><p>Your interests, projects and everyday thoughts — all in one gentle place.</p><button class="text-link" data-page="collection">Explore your collection <span>↗</span></button></div>
+<div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="orbit orbit-two"></div><div class="planet"></div><div class="planet planet-small"></div><span class="star star-one">✦</span><span class="star star-two">✧</span><span class="star star-three">·</span><div class="art-caption">your own orbit ✳</div></div></div>
+<div class="section-heading"><div><span class="section-kicker">YOUR WORKSPACE</span><h2>Jump back in</h2></div><span class="section-hint">Choose a space to explore</span></div>
+<div class="module-grid">
+<button class="module-card game-card" data-page="game"><span class="module-symbol">✳</span><span class="module-arrow">↗</span><strong>Game room</strong><small>Games, progress & memories</small><span class="module-foot">01 <i></i> PLAY & DISCOVER</span></button>
+<button class="module-card cos-card" data-page="cosplay"><span class="module-symbol">✿</span><span class="module-arrow">↗</span><strong>Cos room</strong><small>Characters, costumes & plans</small><span class="module-foot">02 <i></i> CREATE & BECOME</span></button>
+<button class="module-card ai-card" data-page="ai"><span class="module-symbol">◇</span><span class="module-arrow">↗</span><strong>AI room</strong><small>Character cards & settings</small><span class="module-foot">03 <i></i> CHARACTERS & WORLDS</span></button>
+<button class="module-card collection-card" data-page="collection"><span class="module-symbol">▧</span><span class="module-arrow">↗</span><strong>Collection</strong><small>Things worth keeping</small><span class="module-foot">04 <i></i> SAVE & GATHER</span></button>
+<button class="module-card life-card" data-page="life"><span class="module-symbol">☼</span><span class="module-arrow">↗</span><strong>Life room</strong><small>Notes, lists & little plans</small><span class="module-foot">05 <i></i> LIVE & ORGANIZE</span></button>
+</div>
+<div class="bottom-grid">
+<section class="panel"><div class="panel-heading"><div><span class="section-kicker">A GENTLE REMINDER</span><h3>Little things to do</h3></div><span class="panel-count" id="todoCount">0 ITEMS</span></div>
+<form id="todoForm" class="todo-form"><input id="todoInput" maxlength="100" placeholder="Add a little task..." aria-label="New task"><button type="submit" aria-label="Add task">+</button></form><ul class="todo-list" id="todoList"><li class="empty-todo">Nothing on the list yet. Enjoy the breathing room.</li></ul></section>
+<section class="panel"><div class="panel-heading"><div><span class="section-kicker">YOUR SHORTCUTS</span><h3>Made for you</h3></div><span class="tiny-spark">✧</span></div>
+<button class="shortcut-row" data-page="game"><span class="shortcut-icon peach">✳</span><span><strong>Game library</strong><small>Keep track of what you're playing</small></span><b>↗</b></button>
+<button class="shortcut-row" data-page="ai"><span class="shortcut-icon lilac">◇</span><span><strong>Character archive</strong><small>Keep your character files together</small></span><b>↗</b></button>
+<button class="shortcut-row" data-page="system"><span class="shortcut-icon sage">⚙</span><span><strong>Personalize NEST</strong><small>Make this space feel like yours</small></span><b>↗</b></button></section>
+</div><footer class="page-footer"><span>NEST <i>✳</i> A LITTLE SPACE OF YOUR OWN</span><span>Made for the things you love.</span></footer>
+</section></main><div class="sidebar-scrim" id="sidebarScrim"></div></div>
+<script type="module" src="./js/app.js"></script>
+</body></html>
