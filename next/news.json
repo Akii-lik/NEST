@@ -12,7 +12,8 @@
         {
           "title": "锅气沸腾，麻辣鲜香丨套装【椒灼生香】本周登场",
           "date": "2026-12-31",
-          "url": "https://www.yysls.cn/news/official/20261231/37780_1324764.html"
+          "url": "https://www.yysls.cn/news/official/20261231/37780_1324764.html",
+          "signal": "外观情报"
         },
         {
           "title": "12月30日3.0.0版本在线修复公告",
@@ -27,7 +28,8 @@
         {
           "title": "12月25日丨清籁限定套装【岁华·碧海流辉】登场",
           "date": "2026-12-25",
-          "url": "https://www.yysls.cn/news/official/20261225/37780_1324054.html"
+          "url": "https://www.yysls.cn/news/official/20261225/37780_1324054.html",
+          "signal": "外观情报"
         }
       ],
       "checked": "2027-01-02"
@@ -38,7 +40,8 @@
         {
           "title": "溯洄系列【奇珍时装】前锋-不朽传奇 的游戏内…",
           "date": "2027-01-02",
-          "url": "https://www.sina.cn/news/detail/5382881419461319.html"
+          "url": "https://www.sina.cn/news/detail/5382881419461319.html",
+          "signal": "外观情报"
         },
         {
           "title": "“最近尝试做了一些比较时髦的配饰，您觉得适合…",
@@ -48,17 +51,20 @@
         {
           "title": "第五人格休闲情报局（第一期）活动开始啦",
           "date": "2027-01-01",
-          "url": "https://www.sina.cn/news/detail/5382564320645519.html"
+          "url": "https://www.sina.cn/news/detail/5382564320645519.html",
+          "signal": "活动情报"
         },
         {
           "title": "怪念集系列【稀世时装】爱哭鬼-爱哭包同桌 设…",
           "date": "2027-01-01",
-          "url": "https://www.sina.cn/news/detail/5382549221671622.html"
+          "url": "https://www.sina.cn/news/detail/5382549221671622.html",
+          "signal": "外观情报"
         },
         {
           "title": "演绎之星系列【奇珍时装】“喧嚣”-旺卡 情报…",
           "date": "2027-01-01",
-          "url": "https://www.sina.cn/news/detail/5382519022945760.html"
+          "url": "https://www.sina.cn/news/detail/5382519022945760.html",
+          "signal": "外观情报"
         }
       ],
       "checked": "2027-01-02"

@@ -9,3 +9,8 @@ This is a separate preview at /next/. The previous site and its localStorage rec
 - Tools: random choice, 25-minute timer, daily mood, and ready-made cosplay checklist.
 
 The GitHub Pages frontend and public headlines are public, not an authenticated private site; personal content is never uploaded. Use a trusted browser, not a shared browser profile. The previous / root page is still available.
+
+## Radar + creative studio
+
+- The event calendar contains sourced, verified game-event dates with automatic China-server countdowns. New daily headlines are tagged using keywords; explicitly stated date ranges are reading cues, not inferred deadlines. Unverified dates are not made into countdowns. Star events to follow locally.
+- `create.html` generates profile cards, 1–4 photo collages, and Polaroid-style images on-device. Choose a theme, add optional text and photos, preview and export PNG. No upload or login. Unsaved composition data lasts until the page is closed.

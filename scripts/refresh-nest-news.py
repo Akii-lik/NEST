@@ -17,13 +17,24 @@ def get(url):
  with urllib.request.urlopen(req,timeout=20) as r:
   data=r.read(2_500_000)
   return data.decode(r.headers.get_content_charset() or "utf-8",errors="replace")
+def signals(text):
+ # These are reading cues, never inferred deadlines. Dates are copied
+ # only if an explicit month-day range exists in the source text.
+ result={}
+ if re.search(r"免费|福利|签到|领取|补偿|登录领",text):result["signal"]="福利线索"
+ elif re.search(r"时装|套装|外观|皮肤|返场|联动",text):result["signal"]="外观情报"
+ elif re.search(r"限时|活动|赛季|周年",text):result["signal"]="活动情报"
+ m=re.search(r"(?:\d{4}年)?\d{1,2}月\d{1,2}日\s*[-—至~～]\s*(?:\d{4}年)?(?:\d{1,2}月)?\d{1,2}日",text)
+ if m:result["dateHint"]=m[0]
+ return result
+
 def yy(text):
  out=[]
  for url,title in re.findall(r'<a\b[^>]*href="(https://www\.yysls\.cn/news/[^"]+)"[^>]*title="([^"]+)"',text,re.S):
   m=re.search(r"/(\d{8})/",url)
   if m:
    date=f"{m[1][:4]}-{m[1][4:6]}-{m[1][6:8]}"
-   out.append({"title":clean(title),"date":date,"url":url})
+   out.append({"title":clean(title),"date":date,"url":url,**signals(clean(title))})
  return out[:5]
 def idv(text):
  out=[]
@@ -36,9 +47,9 @@ def idv(text):
   # Only a short label, not a reproduction of the post. Original linked.
   headline=re.split(r"[。！!~\n]",s,1)[0].strip()
   title=headline[:22]+("…" if len(headline)>22 else "")
-  out.append({"title":title,"date":d[1][:10],"url":urllib.parse.urljoin(URLS["idv"],path),"_sort":d[1]})
+  out.append({"title":title,"date":d[1][:10],"url":urllib.parse.urljoin(URLS["idv"],path),"_sort":d[1],**signals(s)})
  out.sort(key=lambda x:x.pop("_sort"),reverse=True)
- return out[:5]
+ return out[:8]
 def steam(text):
  root=ET.fromstring(text)
  out=[]
