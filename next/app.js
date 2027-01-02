@@ -1,4 +1,4 @@
-import {eventPanel,bindCalendarClick,signal} from "./events.js?v=1";
+import {eventPanel,bindCalendarClick,signal,setCalendar} from "./events.js?v=2";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const main=$("#main"),views=["home","game","ai","collection","tools"];
 const escape=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -46,7 +46,7 @@ function home(){return '<section class="hero"><div class="hero-copy"><span class
  section("我的口袋","刚刚收进来的小事")+'<div class="shelf">'+shelf([...saved].sort((a,b)=>b.time-a.time).slice(0,3),"collection")+'</div>'+foot}
 const gameChoices=["燕云十六声","第五人格","Nintendo Switch","Steam 游戏"];
 let gameResult="还没决定";
-function game(){return head("PLAYROOM","玩乐雷达","更新、入口和小小的随机决定，不需要输入游戏库。")+gameLinks()+eventPanel()+section("最新动向","每日自动刷新公开资讯；失败保留上次内容")+newsHTML()+
+function game(){return head("PLAYROOM","玩乐雷达","更新、入口和小小的随机决定，不需要输入游戏库。")+gameLinks()+eventPanel()+section("最新动向","每4小时自动收集公开资讯；失败保留上次内容")+newsHTML()+
  section("选择困难症治疗仪")+'<div class="panel"><p>想玩点什么？让小窝替你抽签。</p><div class="chosen" id="gameResult">'+escape(gameResult)+'</div><button class="primary" data-action="pick">✳ 帮我选一个</button></div>'+foot}
 function ai(){return head("CHARACTER POCKET","角色卡图鉴","酒馆、Mufy 导出的常见 PNG 或 JSON 直接选文件，不用重新抄名字。")+'<button class="tile lav capture-callout" style="width:100%" data-action="card"><span class="big">❋</span><h2>＋ 批量导入角色卡</h2><p>自动读取常见 SillyTavern 卡片格式；其他卡片按文件名保存。全程本机处理。</p></button>'+section("我的角色 "+saved.filter(x=>x.kind==="ai").length)+'<div class="shelf">'+shelf(saved.filter(x=>x.kind==="ai").sort((a,b)=>b.time-a.time),"ai")+'</div>'+foot}
 function collection(){return head("POCKET","碎片口袋","收集就好，整理以后再说。名字和日期自动生成。")+'<div class="grid">'+tile("photo","pink","▣","相册 / 拍立得","选照片自动收藏，还能下载白边照片")+tile("text","yellow","✎","文字 / 链接","粘贴后直接收藏")+'</div>'+section("我的收藏 "+saved.filter(x=>x.kind!=="ai").length)+'<div class="shelf">'+shelf(saved.filter(x=>x.kind!=="ai").sort((a,b)=>b.time-a.time),"collection")+'</div>'+foot}
@@ -60,10 +60,12 @@ function render(){generation++;for(const u of objectURLs)URL.revokeObjectURL(u);
  main.innerHTML=({home,game,ai,collection,tools}[view])();$$("[data-view]").forEach(b=>{b.classList.toggle("active",b.dataset.view===view);b.setAttribute("aria-current",b.dataset.view===view?"page":"false")});tick()}
 function navigate(v){view=views.includes(v)?v:"home";if(location.hash!=="#"+view)history.replaceState(null,"","#"+view);render();window.scrollTo(0,0)}
 async function refresh(){try{saved=await all();render()}catch{toast("无法读取本地收藏")}}
+let fetchingNews=false;
 async function getNews(){
+ if(fetchingNews)return;fetchingNews=true;
  const remote="https://raw.githubusercontent.com/Akii-lik/NEST/main/next/news.json";
  for(const url of [remote,"./news.json"]){try{const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),5000);let data;try{const r=await fetch(url,{cache:"no-store",signal:controller.signal});if(!r.ok)throw Error("not ready");data=await r.json()}finally{clearTimeout(timeout)}if(!Array.isArray(data.sources))throw Error("invalid");news=data;break}catch{}}
- newsLoading=false;if(view==="home"||view==="game")render()
+ setCalendar(news);fetchingNews=false;newsLoading=false;if(view==="home"||view==="game")render()
 }
 function decodeCard(raw){const decode=new TextDecoder("utf-8");let obj;
  if(raw[0]===137&&raw[1]===80&&raw[2]===78&&raw[3]===71){const dv=new DataView(raw.buffer,raw.byteOffset,raw.byteLength);let p=8;while(p+12<=raw.length){const len=dv.getUint32(p);if(len>raw.length-p-12)break;const kind=decode.decode(raw.subarray(p+4,p+8));if(kind==="tEXt"){const chunk=raw.subarray(p+8,p+8+len),i=chunk.indexOf(0),key=decode.decode(chunk.subarray(0,i));if(i>=0&&["chara","ccv3"].includes(key)){try{const b64=decode.decode(chunk.subarray(i+1));const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));obj=JSON.parse(decode.decode(bytes))}catch{}}}p+=len+12}}
@@ -99,3 +101,8 @@ document.addEventListener("click",async e=>{const t=e.target.closest("button");i
 document.addEventListener("change",e=>{const el=e.target;if(el.dataset.cos!==undefined)set("cos-check",{...get("cos-check",{}),[el.dataset.cos]:el.checked})});
 window.addEventListener("hashchange",()=>navigate(location.hash.slice(1)));
 navigate(location.hash.slice(1));refresh();getNews();
+// Refresh an open tab as well as a newly opened page.
+setInterval(()=>{if(!document.hidden)getNews()},300000);
+setInterval(()=>{if(!document.hidden&&(view==="home"||view==="game"))render()},60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)getNews()});
+

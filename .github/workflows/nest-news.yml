@@ -1,7 +1,12 @@
 name: Refresh NEST public headlines
 on:
   schedule:
-    - cron: '31 1 * * *'
+    - cron: '31 */4 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/refresh-nest-news.py'
+      - '.github/workflows/nest-news.yml'
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,9 +16,13 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: python3 -m unittest discover -s scripts -p 'test_*.py'
       - run: python3 scripts/refresh-nest-news.py
       - name: Save changed public headlines
         shell: bash
@@ -25,3 +34,4 @@ jobs:
           git commit -m "Refresh public NEST headlines"
           git pull --rebase
           git push
+

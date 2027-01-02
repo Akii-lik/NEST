@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02",
+  "updated": "2027-01-03",
   "sources": [
     {
       "key": "yy",
@@ -16,14 +16,14 @@
           "signal": "外观情报"
         },
         {
-          "title": "12月30日3.0.0版本在线修复公告",
-          "date": "2026-12-28",
-          "url": "https://www.yysls.cn/news/update/20261228/40412_1324201.html"
-        },
-        {
           "title": "优化动向丨【众生弈局】等多个专项优化本周上线",
           "date": "2026-12-31",
           "url": "https://www.yysls.cn/news/official/20261231/37780_1324765.html"
+        },
+        {
+          "title": "12月30日3.0.0版本在线修复公告",
+          "date": "2026-12-28",
+          "url": "https://www.yysls.cn/news/update/20261228/40412_1324201.html"
         },
         {
           "title": "12月25日丨清籁限定套装【岁华·碧海流辉】登场",
@@ -37,6 +37,11 @@
     {
       "key": "idv",
       "items": [
+        {
+          "title": "“手编绳有收到吗？教导我的老师说以我现在的手…",
+          "date": "2027-01-03",
+          "url": "https://www.sina.cn/news/detail/5383062608151168.html"
+        },
         {
           "title": "溯洄系列【奇珍时装】前锋-不朽传奇 的游戏内…",
           "date": "2027-01-02",
@@ -52,7 +57,8 @@
           "title": "第五人格休闲情报局（第一期）活动开始啦",
           "date": "2027-01-01",
           "url": "https://www.sina.cn/news/detail/5382564320645519.html",
-          "signal": "活动情报"
+          "signal": "活动情报",
+          "dateHint": "2027年1月1日-2027年1月31日"
         },
         {
           "title": "怪念集系列【稀世时装】爱哭鬼-爱哭包同桌 设…",
@@ -65,6 +71,19 @@
           "date": "2027-01-01",
           "url": "https://www.sina.cn/news/detail/5382519022945760.html",
           "signal": "外观情报"
+        },
+        {
+          "title": "今年的角色日新情报爆料来啦",
+          "date": "2027-01-01",
+          "url": "https://www.sina.cn/news/detail/5382503923190475.html",
+          "signal": "活动情报"
+        },
+        {
+          "title": "1月日历送达",
+          "date": "2027-01-01",
+          "url": "https://www.sina.cn/news/detail/5382488823958991.html",
+          "signal": "福利线索",
+          "dateHint": "1月14日-2月5日"
         }
       ],
       "checked": "2027-01-02"
@@ -73,6 +92,98 @@
       "key": "steam",
       "items": [],
       "checked": "2027-01-02"
+    }
+  ],
+  "events": [
+    {
+      "id": "auto-9a52e99b3d01d8a0",
+      "game": "燕云十六声",
+      "kind": "外观情报",
+      "title": "锅气沸腾，麻辣鲜香丨套装【椒灼生香】本周登场",
+      "url": "https://www.yysls.cn/news/official/20261231/37780_1324764.html",
+      "published": "2026-12-31",
+      "automatic": true,
+      "info": true,
+      "detail": "自动收集的新公告；未识别到唯一明确的活动期限，请查看原文。"
+    },
+    {
+      "id": "auto-01d083091436d16c",
+      "game": "燕云十六声",
+      "kind": "外观情报",
+      "title": "12月25日丨清籁限定套装【岁华·碧海流辉】登场",
+      "url": "https://www.yysls.cn/news/official/20261225/37780_1324054.html",
+      "published": "2026-12-25",
+      "automatic": true,
+      "info": true,
+      "detail": "自动收集的新公告；未识别到唯一明确的活动期限，请查看原文。"
+    },
+    {
+      "id": "auto-e67a453f397ebfbc",
+      "game": "第五人格",
+      "kind": "外观情报",
+      "title": "溯洄系列【奇珍时装】前锋-不朽传奇 的游戏内…",
+      "url": "https://www.sina.cn/news/detail/5382881419461319.html",
+      "published": "2027-01-02",
+      "automatic": true,
+      "info": true,
+      "detail": "自动收集的新公告；未识别到唯一明确的活动期限，请查看原文。"
+    },
+    {
+      "id": "auto-5a5d82cdd0620803",
+      "game": "第五人格",
+      "kind": "活动情报",
+      "title": "第五人格休闲情报局（第一期）活动开始啦",
+      "url": "https://www.sina.cn/news/detail/5382564320645519.html",
+      "published": "2027-01-01",
+      "automatic": true,
+      "info": false,
+      "detail": "公告标注的活动时间，具体规则以原文和游戏内为准。",
+      "start": "2027-01-01",
+      "end": "2027-01-31"
+    },
+    {
+      "id": "auto-4c6d7feddbc5ec16",
+      "game": "第五人格",
+      "kind": "外观情报",
+      "title": "怪念集系列【稀世时装】爱哭鬼-爱哭包同桌 设…",
+      "url": "https://www.sina.cn/news/detail/5382549221671622.html",
+      "published": "2027-01-01",
+      "automatic": true,
+      "info": true,
+      "detail": "自动收集的新公告；未识别到唯一明确的活动期限，请查看原文。"
+    },
+    {
+      "id": "auto-7213fcc35ef4418e",
+      "game": "第五人格",
+      "kind": "外观情报",
+      "title": "演绎之星系列【奇珍时装】“喧嚣”-旺卡 情报…",
+      "url": "https://www.sina.cn/news/detail/5382519022945760.html",
+      "published": "2027-01-01",
+      "automatic": true,
+      "info": true,
+      "detail": "自动收集的新公告；未识别到唯一明确的活动期限，请查看原文。"
+    },
+    {
+      "id": "auto-ad97c5be6adaadf4",
+      "game": "第五人格",
+      "kind": "活动情报",
+      "title": "今年的角色日新情报爆料来啦",
+      "url": "https://www.sina.cn/news/detail/5382503923190475.html",
+      "published": "2027-01-01",
+      "automatic": true,
+      "info": true,
+      "detail": "自动收集的新公告；未识别到唯一明确的活动期限，请查看原文。"
+    },
+    {
+      "id": "auto-4962a2e11aa681d7",
+      "game": "第五人格",
+      "kind": "福利线索",
+      "title": "1月日历送达",
+      "url": "https://www.sina.cn/news/detail/5382488823958991.html",
+      "published": "2027-01-01",
+      "automatic": true,
+      "info": true,
+      "detail": "自动收集的新公告；未识别到唯一明确的活动期限，请查看原文。"
     }
   ]
 }
