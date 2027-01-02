@@ -42,7 +42,7 @@ function shelf(items,kind){if(!items.length)return '<div class="empty"><b>✦</b
 function home(){return '<section class="hero"><div class="hero-copy"><span class="tiny">YOUR LITTLE UNIVERSE</span><h1>今天也来<br>小窝待一会儿。</h1><p>不是工作台，是喜欢的东西在这里等你。</p></div>'+monster+'<span class="spark">✦</span></section>'+
  section("随手收集","不用建档，不用分类")+'<div class="grid triple">'+tile("photo","pink","▣","丢张照片","相册 → 拍立得收藏")+tile("card","lav","❋","导入角色","PNG / JSON 自动识别")+tile("text","yellow","✎","塞个链接","文字、网址，一次收好")+'</div>'+
  eventPanel(true)+section("兴趣雷达","不用你维护，直接看动态")+newsHTML(true)+'<div class="controls"><button class="quiet" data-action="game">更多游戏动态 ↗</button></div>'+
- section("小窝工具")+'<div class="grid">'+tile("game","green","✳","今天玩什么","随机决定，省去纠结")+tile("tools","blue","✧","奇怪小工具","专注计时 / COS 清单 / 心情")+'<a class="tile lav" href="create.html"><span class="arrow">↗</span><i>✎</i><h3>创作工坊</h3><p>自介条、COS 拼图、拍立得相框</p></a></div>'+
+ section("小窝工具")+'<div class="grid">'+tile("game","green","✳","今天玩什么","随机决定，省去纠结")+tile("tools","blue","✧","奇怪小工具","专注计时 / 心情记录")+'<a class="tile lav" href="create.html"><span class="arrow">↗</span><i>✎</i><h3>创作工坊</h3><p>COS 拼图、拍立得相框</p></a></div>'+
  section("我的口袋","刚刚收进来的小事")+'<div class="shelf">'+shelf([...saved].sort((a,b)=>b.time-a.time).slice(0,3),"collection")+'</div>'+foot}
 const gameChoices=["燕云十六声","第五人格","Nintendo Switch","Steam 游戏"];
 let gameResult="还没决定";
@@ -50,12 +50,11 @@ function game(){return head("PLAYROOM","玩乐雷达","更新、入口和小小�
  section("选择困难症治疗仪")+'<div class="panel"><p>想玩点什么？让小窝替你抽签。</p><div class="chosen" id="gameResult">'+escape(gameResult)+'</div><button class="primary" data-action="pick">✳ 帮我选一个</button></div>'+foot}
 function ai(){return head("CHARACTER POCKET","角色卡图鉴","酒馆、Mufy 导出的常见 PNG 或 JSON 直接选文件，不用重新抄名字。")+'<button class="tile lav capture-callout" style="width:100%" data-action="card"><span class="big">❋</span><h2>＋ 批量导入角色卡</h2><p>自动读取常见 SillyTavern 卡片格式；其他卡片按文件名保存。全程本机处理。</p></button>'+section("我的角色 "+saved.filter(x=>x.kind==="ai").length)+'<div class="shelf">'+shelf(saved.filter(x=>x.kind==="ai").sort((a,b)=>b.time-a.time),"ai")+'</div>'+foot}
 function collection(){return head("POCKET","碎片口袋","收集就好，整理以后再说。名字和日期自动生成。")+'<div class="grid">'+tile("photo","pink","▣","相册 / 拍立得","选照片自动收藏，还能下载白边照片")+tile("text","yellow","✎","文字 / 链接","粘贴后直接收藏")+'</div>'+section("我的收藏 "+saved.filter(x=>x.kind!=="ai").length)+'<div class="shelf">'+shelf(saved.filter(x=>x.kind!=="ai").sort((a,b)=>b.time-a.time),"collection")+'</div>'+foot}
-const cosItems=["角色参考图 / 设定","服装与鞋袜","假发 / 发型","妆造与美瞳","道具与配饰","拍摄时间 / 地点","修图与返图"];
 let timer=get("timer",{end:0,remaining:1500});
 function seconds(){return timer.end?Math.max(0,Math.ceil((timer.end-Date.now())/1000)):timer.remaining}
 function tick(){const t=seconds();const el=$("#timer");if(el)el.textContent=String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");if(timer.end&&t===0){timer={end:0,remaining:1500};set("timer",timer);toast("专注时间到啦，休息一会儿。");if(view==="tools")render()}}
 setInterval(tick,500);
-function tools(){const checklist=get("cos-check",{});return head("LITTLE TOOLS","奇怪小工具箱","打开就能用，不用为工具再做一套资料。")+'<a class="tile lav studio-entrance" href="create.html"><span class="arrow">↗</span><i>✎</i><h2>创作工坊</h2><p>自介条、COS 拼图、拍立得相框 · 直接导出图片</p></a><div class="grid tools-grid"><div class="panel"><h2>✧ 专注一下</h2><p>25 分钟。切换页面回来计时仍在。</p><div class="timer" id="timer">25:00</div><div class="controls"><button class="primary" data-action="timer">'+(timer.end?"暂停":"开始")+'</button><button class="quiet" data-action="resetTimer">重置</button></div></div>'+moodHTML()+'<div class="panel"><h2>✿ COS 出门前</h2><p>已经为你准备了常用清单，点一下就完成。</p>'+cosItems.map((x,i)=>'<label class="check"><input type="checkbox" data-cos="'+i+'" '+(checklist[i]?"checked":"")+'> '+x+'</label>').join("")+'<button class="quiet" data-action="resetCos">重置清单</button></div><div class="panel"><h2>☁ 本地小窝</h2><p>这份预览的新增资料存储在本机浏览器，不会上传。旧版记录仍在原入口。</p><div class="controls"><a href="../" class="quiet">打开旧版 ↗</a><button class="quiet" data-action="export">导出新收藏</button></div><p class="section-note">导出 JSON 含原始文件编码，请私下保存。正式迁移功能待方向确定后完善。</p></div></div>'+foot}
+function tools(){return head("LITTLE TOOLS","奇怪小工具箱","打开就能用，不用为工具再做一套资料。")+'<a class="tile lav studio-entrance" href="create.html"><span class="arrow">↗</span><i>✎</i><h2>创作工坊</h2><p>COS 拼图、拍立得相框 · 直接导出图片</p></a><div class="grid tools-grid"><div class="panel"><h2>✧ 专注一下</h2><p>25 分钟。切换页面回来计时仍在。</p><div class="timer" id="timer">25:00</div><div class="controls"><button class="primary" data-action="timer">'+(timer.end?"暂停":"开始")+'</button><button class="quiet" data-action="resetTimer">重置</button></div></div>'+moodHTML()+'<div class="panel"><h2>☁ 本地小窝</h2><p>这份预览的新增资料存储在本机浏览器，不会上传。旧版记录仍在原入口。</p><div class="controls"><a href="../" class="quiet">打开旧版 ↗</a><button class="quiet" data-action="export">导出新收藏</button></div><p class="section-note">导出 JSON 含原始文件编码，请私下保存。正式迁移功能待方向确定后完善。</p></div></div>'+foot}
 function render(){generation++;for(const u of objectURLs)URL.revokeObjectURL(u);objectURLs=[];
  main.innerHTML=({home,game,ai,collection,tools}[view])();$$("[data-view]").forEach(b=>{b.classList.toggle("active",b.dataset.view===view);b.setAttribute("aria-current",b.dataset.view===view?"page":"false")});tick()}
 function navigate(v){view=views.includes(v)?v:"home";if(location.hash!=="#"+view)history.replaceState(null,"","#"+view);render();window.scrollTo(0,0)}
@@ -90,7 +89,6 @@ document.addEventListener("click",async e=>{const t=e.target.closest("button");i
  else if(a==="pick"){gameResult=gameChoices[Math.floor(Math.random()*gameChoices.length)];$("#gameResult").textContent=gameResult+"！"}
  else if(a==="timer"){timer=timer.end?{end:0,remaining:seconds()||1500}:{end:Date.now()+(timer.remaining||1500)*1000,remaining:timer.remaining};set("timer",timer);render()}
  else if(a==="resetTimer"){timer={end:0,remaining:1500};set("timer",timer);render()}
- else if(a==="resetCos"){if(confirm("重置 COS 清单？")){set("cos-check",{});render()}}
  else if(a==="export")exportData();
  if(t.dataset.mood){set("mood",{...get("mood",{}),[nowDay()]:t.dataset.mood});render();toast("心情已记下")}
  const id=t.dataset.download||t.dataset.polaroid||t.dataset.delete,x=saved.find(v=>v.id===id);
@@ -98,7 +96,6 @@ document.addEventListener("click",async e=>{const t=e.target.closest("button");i
  if(x&&t.dataset.polaroid){try{await polaroid(x)}catch{toast("照片生成失败")}}
  if(x&&t.dataset.delete&&confirm("移除这件收藏？")){try{await remove(x.id);await refresh();toast("已移除")}catch{toast("删除失败")}}
 });
-document.addEventListener("change",e=>{const el=e.target;if(el.dataset.cos!==undefined)set("cos-check",{...get("cos-check",{}),[el.dataset.cos]:el.checked})});
 window.addEventListener("hashchange",()=>navigate(location.hash.slice(1)));
 navigate(location.hash.slice(1));refresh();getNews();
 // Refresh an open tab as well as a newly opened page.
