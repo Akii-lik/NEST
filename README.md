@@ -1,39 +1,23 @@
 # NEST
 
-**Personal Interest & Life Hub** — a private space for the things you love.
+A little private space for the things you love. NEST is a static, front-end-first personal dashboard.
 
-NEST is a front-end-first personal dashboard. M1 establishes the visual system, navigation, responsive shell and first local interactions.
+## M2 — working rooms
 
-## M1 spaces
+- Home: recent records, local to-do list, search and appearance
+- Game room: games, platforms, play status, progress and reference links
+- Cos room: projects, characters, dates and preparations
+- AI room: organize character cards, world books and other files (no AI chat), optional attachment up to 1 MB
+- Collection: links, notes, images and Polaroid memories (photos are resized)
+- Life room: notes, plans, wishes and lists
+- System: nickname, theme, JSON backup and restore
 
-- Home — personal dashboard
-- Game room — game library and play records
-- Cos room — cosplay projects and preparation
-- AI room — character cards and related files (organization only; no built-in AI chat)
-- Collection — links, images, music, articles and inspiration
-- Life room — everyday notes and lists
-- System — preferences and data controls
+All modules support adding, editing, filtering and deleting local records. Existing NEST to-do and theme storage is retained.
 
-Video-specific and anime-specific rooms are intentionally excluded from the current scope.
+## Run / deploy
 
-## Run locally
+Serve the root over HTTP, e.g. `python3 -m http.server 8000`. GitHub Pages uses the main branch root. Relative paths support repository subpaths. The existing iOS project is unchanged.
 
-This project uses JavaScript ES modules. Serve the folder over HTTP instead of opening index.html directly with file://.
+## Privacy and data
 
-For example:
-
-    python3 -m http.server 8000
-
-Then visit http://localhost:8000.
-
-## GitHub Pages
-
-The project uses relative asset paths and is designed to work from a repository subpath. To publish, open Settings → Pages, choose Deploy from a branch, select main and /(root), then save.
-
-Note: GitHub Pages on a private repository may require a paid GitHub plan. If your account does not include private-repository Pages, keep this repository private and decide whether to publish a separate public deployment repository. Do not make this source repository public without deciding first.
-
-## Data and privacy
-
-M1 stores the appearance preference and demo task list in this browser's localStorage. This data stays in the current browser and is not synced or backed up. Structured module data and import/export will be designed in later milestones.
-
-NEST is private by default. Never commit private character files, personal images or sensitive data into a public repository.
+The website code is public if hosted on public GitHub Pages. Personal records are kept in the current browser's localStorage, not sent to a server. This is not encrypted or authenticated private hosting; anyone with access to the same browser profile may access local data. Data does not sync across devices. Browser quotas and storage clearing can cause loss. Export JSON backups regularly and keep the backup private; imports replace current content after confirmation. Never commit personal records, credentials or private files to this repository. No external fonts or analytics are required.

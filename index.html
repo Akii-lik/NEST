@@ -4,9 +4,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f6f3ee"><meta name="description" content="NEST — Personal Interest & Life Hub">
 <title>NEST — Your personal space</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./css/variables.css"><link rel="stylesheet" href="./css/global.css"><link rel="stylesheet" href="./css/layout.css"><link rel="stylesheet" href="./css/responsive.css">
+<link rel="stylesheet" href="./css/variables.css"><link rel="stylesheet" href="./css/global.css"><link rel="stylesheet" href="./css/layout.css"><link rel="stylesheet" href="./css/responsive.css"><link rel="stylesheet" href="./css/rooms.css">
 </head>
 <body>
 <div class="app-shell">
@@ -24,13 +22,13 @@
 <div class="sidebar-bottom"><div class="side-label">PREFERENCES</div>
 <button class="nav-item" data-page="system"><span class="nav-icon">⚙</span>System</button>
 <div class="sidebar-note"><span>✦</span><p>A little space<br>that belongs to you.</p></div>
-<div class="profile-mini"><div class="avatar">N</div><div><strong>My NEST</strong><small>Personal account</small></div><i></i></div>
+<div class="profile-mini"><div class="avatar">N</div><div><strong>My NEST</strong><small>Local space</small></div><i></i></div>
 </div></aside>
 <main class="main-area">
 <header class="topbar"><button class="mobile-menu icon-button" id="menuToggle" aria-label="Open menu">☰</button>
 <div class="breadcrumb"><span>Workspace</span><i>/</i><strong id="breadcrumbCurrent">Home</strong></div>
-<div class="top-actions"><label class="search-box"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search your space..." autocomplete="off"><kbd>⌘ K</kbd></label>
-<button class="icon-button" id="themeToggle" aria-label="Toggle appearance">☾</button><div class="top-avatar">N</div></div></header>
+<div class="top-actions"><label class="search-box"><span>⌕</span><input id="globalSearch" type="search" placeholder="搜索小窝…" aria-label="搜索小窝" autocomplete="off"><kbd>⌘ K</kbd></label>
+<button class="icon-button search-toggle" id="searchToggle" aria-label="搜索">⌕</button><button class="icon-button" id="themeToggle" aria-label="Toggle appearance">☾</button><div class="top-avatar">N</div></div></header>
 <section class="page-content" id="pageContent">
 <div class="welcome-row"><div><div class="eyebrow"><span></span> YOUR LITTLE UNIVERSE</div><h1>Welcome back<span class="title-period">.</span></h1><p class="subheading">Make room for the things you love.</p></div>
 <div class="date-card"><b>✧</b><div><strong id="todayDate">Today</strong><small id="todayWeekday">A fresh beginning</small></div></div></div>
@@ -53,5 +51,6 @@
 <button class="shortcut-row" data-page="system"><span class="shortcut-icon sage">⚙</span><span><strong>Personalize NEST</strong><small>Make this space feel like yours</small></span><b>↗</b></button></section>
 </div><footer class="page-footer"><span>NEST <i>✳</i> A LITTLE SPACE OF YOUR OWN</span><span>Made for the things you love.</span></footer>
 </section></main><div class="sidebar-scrim" id="sidebarScrim"></div></div>
+<dialog id="recordDialog" class="nest-dialog"><form id="recordForm"><div class="dialog-head"><h2 id="dialogTitle">收集一件小事</h2><button type="button" class="icon-button" id="cancelRecord" aria-label="关闭">×</button></div><div id="recordFields"></div><p id="formError" role="alert"></p><button class="nest-primary" id="saveRecord" type="submit">保存到小窝 ✦</button></form></dialog><div id="nestToast" role="status" hidden></div>
 <script type="module" src="./js/app.js"></script>
 </body></html>
